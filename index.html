@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>One Lamp</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="stage">
+        <canvas id="game"></canvas>
+        <div id="hud">
+          <div id="hud-top">
+            <button type="button" id="btn-lang" class="chip"></button>
+            <button type="button" id="btn-mute" class="chip"></button>
+            <button type="button" id="btn-pause" class="chip" hidden>II</button>
+          </div>
+          <div id="hud-center"></div>
+          <div id="hud-bottom"></div>
+        </div>
+        <button type="button" id="steady-hint" hidden><span id="steady-hint-text"></span><small id="steady-hint-dismiss"></small></button>
+        <div id="steady-toast" role="status" hidden></div>
+        <div id="pause-overlay" class="overlay" hidden>
+          <div class="ad-card pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <h2 id="pause-title"></h2>
+            <button type="button" id="btn-resume" class="btn"></button>
+            <button type="button" id="pause-lang" class="chip"></button>
+            <button type="button" id="pause-mute" class="chip"></button>
+          </div>
+        </div>
+        <div id="ad-overlay" class="overlay" hidden>
+          <div class="ad-card">
+            <p id="ad-title" class="ad-kicker"></p>
+            <p id="ad-body"></p>
+            <div id="ad-bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
