@@ -18,7 +18,7 @@ export function createPests({ tuning, state, getLayout, rng = Math.random, onArr
     else if (edge === 2) { x = rng() * width; y = height; }
     else { x = 0; y = rng() * height; }
     const type = state.elapsed >= tuning.moth.unlockSec && rng() < tuning.moth.mixWeight ? 'moth' : 'beetle';
-    pests.push({ x, y, type, telegraph: tuning.pest.telegraphSec, age: 0, dx: 0, dy: -1 });
+    pests.push({ x, y, type, telegraph: tuning.pest.telegraphSec, age: 0, dx: 0, dy: -1, leafSlot: rng() * 2 - 1, attached: 0 });
   }
   function update(dt, lamp) {
     if (state.paused || state.outcome) return;
@@ -28,12 +28,23 @@ export function createPests({ tuning, state, getLayout, rng = Math.random, onArr
       if (pests.length < tuning.spawn.maxAlive) { spawn(); spawnTimer = 0; }
       else spawnTimer = state.spawnInterval();
     }
-    const { anchor } = getLayout();
+    const { leafTarget } = getLayout();
     for (let i = pests.length - 1; i >= 0; i--) {
       const p = pests[i];
       if (p.telegraph > 0) { p.telegraph = Math.max(0, p.telegraph - dt); continue; }
       p.age += dt;
-      const toward = unit(anchor.x - p.x, anchor.y - p.y);
+      // Clinging to the leaves: the player still has attachSec to swat it before it bites.
+      if (p.attached > 0) {
+        p.attached = Math.max(0, p.attached - dt);
+        if (p.attached === 0) {
+          pests.splice(i, 1); state.damage(); onArrival(p);
+          if (state.outcome) break;
+        }
+        continue;
+      }
+      // Pests head for the foliage, not the pot: crawling over the pot is harmless.
+      const target = leafTarget(p.leafSlot ?? 0);
+      const toward = unit(target.x - p.x, target.y - p.y);
       let dx = toward.x, dy = toward.y;
       let speed = tuning[p.type].speed;
       if (p.type === 'beetle' && inLight(p, lamp)) {
@@ -52,9 +63,8 @@ export function createPests({ tuning, state, getLayout, rng = Math.random, onArr
       const direction = unit(dx, dy);
       p.dx = direction.x; p.dy = direction.y;
       p.x += direction.x * speed * dt; p.y += direction.y * speed * dt;
-      if (Math.hypot(p.x - anchor.x, p.y - anchor.y) < tuning.pest.arriveRadius) {
-        pests.splice(i, 1); state.damage(); onArrival(p);
-        if (state.outcome) break;
+      if (Math.hypot(p.x - target.x, p.y - target.y) < tuning.pest.attachRadius) {
+        p.x = target.x; p.y = target.y; p.attached = tuning.pest.attachSec; p.attachedFor = tuning.pest.attachSec;
       }
     }
   }

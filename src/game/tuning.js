@@ -14,6 +14,11 @@ export const tuning = {
   swat: { maxLampSpeed: 450, speedSmoothing: 0.08 },
   pest: {
     arriveRadius: 60, // SPEC §1.8: arrival radius
+    attachRadius: 24, // 2026-11-29: pest latches on once this close to its leaf target
+    attachSec: 2.5, // 2026-11-29: grace period on the leaves (HP flashes) before the bite lands
+    leafTargets: [ // per plant stage, in 512x768 plant-art coords: where pests land, and how wide they spread
+      { y: 462, spread: 18 }, { y: 400, spread: 60 }, { y: 330, spread: 80 }, { y: 370, spread: 110 }, { y: 330, spread: 110 },
+    ],
     telegraphSec: 1, // pre-entry warning duration
     flashHz: 2, // low-area eye flash cycles per second
     spriteSize: 80, // placeholder pest display size

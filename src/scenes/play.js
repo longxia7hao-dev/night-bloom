@@ -23,7 +23,13 @@ export function createPlayScene(app) {
   const plant = createPlant({ tuning });
   let previousHp = tuning.hpMax, endTime = 0, forcedOutcome = null, pestsDisabled = false, testGlowDisabled = false;
   const state = createGameState({ tuning, isLampOnPlant: () => lamp.isOnPlant(layout.anchor) });
-  const pests = createPests({ tuning, state, getLayout: () => ({ width: size.w, height: size.h, anchor: layout.anchor }) });
+  function leafTarget(slot) {
+    const t = tuning.pest.leafTargets[plant.stage];
+    return { x: layout.anchor.x + slot * t.spread * layout.plantScale,
+      y: layout.potBottom - (tuning.presentation.plantHeight - t.y) * layout.plantScale };
+  }
+  const pests = createPests({ tuning, state, getLayout: () => ({ width: size.w, height: size.h, anchor: layout.anchor, leafTarget }) });
+  let clock = 0;
   let paused = document.hidden || !document.hasFocus(), menuOpen = false, activePointer = null, ending = false;
   const ads = createAdsHooks(app.ads, app.recordAdCall);
   let nightLabel = null, toastTime = 0;
@@ -172,6 +178,7 @@ export function createPlayScene(app) {
         trailClock = 0;
         trail.push({ x: lamp.x, y: lamp.y, age: 0 });
       }
+      clock += dt;
       const outcomeBefore = forcedOutcome || state.outcome;
       if (!outcomeBefore) { lamp.update(dt); state.update(dt); if (!pestsDisabled) pests.update(dt, lamp); }
       const outcome = forcedOutcome || state.outcome;
@@ -223,7 +230,19 @@ export function createPlayScene(app) {
       }
       plant.drawSilhouette(ctx, layout, lamp, !testGlowDisabled && !forcedOutcome && glowTarget(state, tuning));
       for (const pest of pests.pests) {
-        if (!pests.eyesVisible(pest) || (pest.telegraph <= 0 && pests.isInLight(pest, lamp))) continue;
+        if (!(pest.attached > 0) || pests.isInLight(pest, lamp)) continue;
+        const side = tuning.pest.spriteSize, wiggle = Math.sin(clock * 30) * 0.15;
+        ctx.save(); ctx.translate(pest.x, pest.y); ctx.rotate(wiggle); ctx.globalAlpha = 0.85;
+        drawArt(ctx, `pest_${pest.type}`, -side / 2, -side / 2, side, side); ctx.restore();
+      }
+      for (const pest of pests.pests) {
+        if (!(pest.attached > 0)) continue;
+        const left = pest.attached / pest.attachedFor;
+        ctx.save(); ctx.strokeStyle = '#ef5b5b'; ctx.lineWidth = 5; ctx.globalAlpha = 0.9;
+        ctx.beginPath(); ctx.arc(pest.x, pest.y, tuning.pest.spriteSize * 0.62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); ctx.stroke(); ctx.restore();
+      }
+      for (const pest of pests.pests) {
+        if (pest.attached > 0 || !pests.eyesVisible(pest) || (pest.telegraph <= 0 && pests.isInLight(pest, lamp))) continue;
         ctx.fillStyle = '#ef5b5b';
         for (const sign of [-1, 1]) {
           ctx.beginPath();
@@ -251,8 +270,13 @@ export function createPlayScene(app) {
         }
         ctx.restore();
       }
+      // While a pest clings to the plant, the HP leaves blink (faster as the bite gets closer).
+      const clinging = pests.pests.filter(p => p.attached > 0);
+      const urgency = clinging.length ? 1 - Math.min(...clinging.map(p => p.attached / p.attachedFor)) : 0;
+      const blinkOff = clinging.length > 0 && Math.sin(clock * Math.PI * 2 * (3 + 5 * urgency)) < 0;
       for (let i = 0; i < tuning.hpMax; i++) {
         ctx.save(); if (i >= state.hp) { ctx.filter = 'grayscale(1)'; ctx.globalAlpha = 0.45; }
+        else if (blinkOff) { ctx.globalAlpha = 0.2; }
         drawArt(ctx, 'icon_leaf', 20 + i * 38, 20, 32, 32); ctx.restore();
       }
       drawArt(ctx, 'plant_0', current.w / 2 - 145, 15, 30, 45);
