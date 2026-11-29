@@ -62,9 +62,9 @@ export function createTutorialScene(app) {
       }
       if (!first && !swatted && !bugLit) { ctx.fillStyle = '#ef5b5b'; for (const x of [-5, 5]) { ctx.beginPath(); ctx.arc(bugX + x, bugY, 4, 0, Math.PI * 2); ctx.fill(); } }
       if (swatted) { ctx.fillStyle = '#efe6d6'; for (let i = 0; i < 6; i++) { const angle = i * Math.PI / 3; ctx.beginPath(); ctx.arc(bugX + Math.cos(angle) * 20, bugY + Math.sin(angle) * 20, 9, 0, Math.PI * 2); ctx.fill(); } }
-      ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 30px system-ui, sans-serif';
+      ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 40px system-ui, sans-serif';
       if (demo.caption) ctx.fillText(t(demo.caption), w / 2, h * 0.13, w - 40);
-      ctx.font = '24px system-ui, sans-serif'; ctx.fillText(t(demo.waiting ? 'tutorialContinue' : 'tutorialSkip'), w / 2, h * 0.2, w - 40);
+      ctx.font = '30px system-ui, sans-serif'; ctx.fillText(t(demo.waiting ? 'tutorialContinue' : 'tutorialSkip'), w / 2, h * 0.2, w - 40);
     },
   };
 }

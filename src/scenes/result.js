@@ -52,22 +52,22 @@ export function createResultScene(app, result) {
       if (ending) {
         ctx.fillStyle = '#f7d27a'; ctx.font = 'bold 38px system-ui, sans-serif';
         ctx.fillText(t('endingHeadline'), w / 2, h * 0.18, w - 50);
-        ctx.fillStyle = '#fff'; ctx.font = '24px system-ui, sans-serif';
+        ctx.fillStyle = '#fff'; ctx.font = '30px system-ui, sans-serif';
         ctx.fillText(t('endingLine'), w / 2, h * 0.24, w - 50);
         const plantHeight = h * 0.32, plantWidth = plantHeight * 2 / 3;
         drawArt(ctx, 'plant_4', w / 2 - plantWidth / 2, h * 0.27, plantWidth, plantHeight);
-        ctx.font = '30px system-ui, sans-serif';
+        ctx.font = '36px system-ui, sans-serif';
         ctx.fillText(`${t('score')}  ${result.score}`, w / 2, h * 0.65, w - 50);
         ctx.fillText(`${t('best')}  ${app.save.best}`, w / 2, h * 0.71, w - 50);
         if (isNew) { ctx.fillStyle = '#7ce0c3'; ctx.fillText(t('newBest'), w / 2, h * 0.77, w - 50); }
         return;
       }
-      ctx.fillStyle = '#f7d27a'; ctx.font = `bold ${result.outcome === 'dawn' && w < h ? 38 : 52}px system-ui, sans-serif`; ctx.fillText(t(result.outcome), w / 2, h * 0.32, w - 50);
-      ctx.fillStyle = '#fff'; ctx.font = '24px system-ui, sans-serif';
+      ctx.fillStyle = '#f7d27a'; ctx.font = `bold ${result.outcome === 'dawn' && w < h ? 48 : 58}px system-ui, sans-serif`; ctx.fillText(t(result.outcome), w / 2, h * 0.32, w - 50);
+      ctx.fillStyle = '#fff'; ctx.font = '30px system-ui, sans-serif';
       const text = formatNight(result.night), textWidth = ctx.measureText(text).width;
       nightLabel = { text, rect: { x: w / 2 - textWidth / 2, y: h * 0.38 - 24, width: textWidth, height: 28 } };
       ctx.fillText(text, w / 2, h * 0.38);
-      ctx.font = '30px system-ui, sans-serif'; ctx.fillText(`${t('score')}  ${result.score}`, w / 2, h * 0.44);
+      ctx.font = '36px system-ui, sans-serif'; ctx.fillText(`${t('score')}  ${result.score}`, w / 2, h * 0.44);
       ctx.fillText(`${t('best')}  ${app.save.best}`, w / 2, h * 0.51);
       if (isNew) { ctx.fillStyle = '#7ce0c3'; ctx.fillText(t('newBest'), w / 2, h * 0.58); }
     },

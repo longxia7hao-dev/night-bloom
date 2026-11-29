@@ -64,7 +64,7 @@ body {
   left: 0;
   right: 0;
   display: flex;
-  gap: 12px;
+  gap: 20px;
   padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 0;
   justify-content: flex-end;
 }
@@ -72,7 +72,8 @@ body {
 #hud-bottom {
   top: auto;
   bottom: 0;
-  padding: 0 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  padding: 0 18px calc(40px + env(safe-area-inset-bottom, 0px));
+  flex-wrap: wrap;
   justify-content: center;
 }
 
@@ -99,8 +100,8 @@ body {
   background: var(--chip);
   color: var(--ink);
   border-radius: 999px;
-  padding: 10px 16px;
-  font: 650 15px/1.2 system-ui, "Noto Sans CJK TC", sans-serif;
+  padding: 16px 28px;
+  font: 650 26px/1.2 system-ui, "Noto Sans CJK TC", sans-serif;
   letter-spacing: 0.02em;
   cursor: pointer;
   backdrop-filter: blur(8px);
@@ -113,12 +114,13 @@ body {
 }
 
 .btn {
-  min-width: 180px;
-  padding: 14px 22px;
+  min-width: 260px;
+  padding: 26px 40px;
   background: var(--accent);
   color: #10231c;
   border: none;
-  font-size: 18px;
+  font-size: 36px;
+  font-weight: 800;
 }
 
 .btn.secondary {

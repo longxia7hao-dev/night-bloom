@@ -64,7 +64,7 @@ export function createTitleScene(app) {
 
       ctx.fillStyle = "#f3efe6";
       ctx.textAlign = "center";
-      ctx.font = `700 ${w > h ? 52 : 58}px system-ui, "Noto Sans CJK TC", sans-serif`;
+      ctx.font = `700 ${w > h ? 64 : 76}px system-ui, "Noto Sans CJK TC", sans-serif`;
       ctx.fillText(t("title"), w / 2, spark.y - 120);
       ctx.fillStyle = "#9aa3b5";
       ctx.font = `400 ${w > h ? 20 : 22}px system-ui, "Noto Sans CJK TC", sans-serif`;

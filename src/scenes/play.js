@@ -237,7 +237,7 @@ export function createPlayScene(app) {
         ctx.beginPath(); ctx.arc(layout.anchor.x, layout.anchor.y, tuning.lamp.plantRadius, 0, Math.PI * 2); ctx.stroke();
         if (staring) {
           ctx.setLineDash([]); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(clock * 6);
-          ctx.fillStyle = '#ffd9b8'; ctx.font = 'bold 26px system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffd9b8'; ctx.font = 'bold 36px system-ui, sans-serif'; ctx.textAlign = 'center';
           ctx.fillText(t('tooBright'), layout.anchor.x, layout.anchor.y - tuning.lamp.plantRadius - 16);
         }
         ctx.restore();
@@ -290,18 +290,18 @@ export function createPlayScene(app) {
       for (let i = 0; i < tuning.hpMax; i++) {
         ctx.save(); if (i >= state.hp) { ctx.filter = 'grayscale(1)'; ctx.globalAlpha = 0.45; }
         else if (blinkOff) { ctx.globalAlpha = 0.2; }
-        drawArt(ctx, 'icon_leaf', 20 + i * 38, 20, 32, 32); ctx.restore();
+        drawArt(ctx, 'icon_leaf', 20 + i * 54, 18, 46, 46); ctx.restore();
       }
-      drawArt(ctx, 'plant_0', current.w / 2 - 145, 15, 30, 45);
-      ctx.fillStyle = '#252b35'; ctx.fillRect(current.w / 2 - 105, 25, 210, 20);
-      ctx.fillStyle = '#70b85c'; ctx.fillRect(current.w / 2 - 100, 30, 200 * state.growth / 100, 10);
-      ctx.save(); ctx.fillStyle = '#fff'; ctx.font = '20px system-ui, sans-serif'; ctx.textAlign = 'center';
+      drawArt(ctx, 'plant_0', current.w / 2 - 178, 10, 36, 54);
+      ctx.fillStyle = '#252b35'; ctx.fillRect(current.w / 2 - 135, 22, 270, 28);
+      ctx.fillStyle = '#70b85c'; ctx.fillRect(current.w / 2 - 129, 28, 258 * state.growth / 100, 16);
+      ctx.save(); ctx.fillStyle = '#fff'; ctx.font = 'bold 30px system-ui, sans-serif'; ctx.textAlign = 'center';
       const text = formatNight(night), textWidth = ctx.measureText(text).width;
-      nightLabel = { text, rect: { x: current.w / 2 - textWidth / 2, y: 62, width: textWidth, height: 24 } };
-      ctx.fillText(text, current.w / 2, 82); ctx.restore();
+      nightLabel = { text, rect: { x: current.w / 2 - textWidth / 2, y: 64, width: textWidth, height: 34 } };
+      ctx.fillText(text, current.w / 2, 92); ctx.restore();
       if (state.combo >= 2) {
-        ctx.save(); ctx.fillStyle = '#fff'; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(`${t('hudCombo')} ${state.combo}`, current.w / 2, 120); ctx.restore();
+        ctx.save(); ctx.fillStyle = '#fff'; ctx.font = 'bold 38px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${t('hudCombo')} ${state.combo}`, current.w / 2, 140); ctx.restore();
       }
     },
   };
