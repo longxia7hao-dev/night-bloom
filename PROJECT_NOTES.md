@@ -28,6 +28,9 @@
 
 ## 踩坑與注意事項
 
+- 換 `assets/web/` 的圖要把 `src/art.js` 的 `ART_VERSION` +1（圖片網址帶 `?v=`），同時 index.html 的 `main.js?v=` 也 +1。
+- plant_4 開花圖：Codex 原圖的花沒接在莖上（直接疊在葉子上方）。已用 `tools/add_flower_tube.py` 從右側葉節畫一條綠轉粉紫的彎曲花筒接到花底；若 Codex 重畫開花圖，記得花要由葉緣長出的長花筒托著。
+
 - HUD 按鈕在 720 寬的舞台裡、手機上會被縮成約 0.5 倍，所以 CSS 字級要寫成實際想看到的兩倍左右。`index.html` 的 css/js 有 `?v=N`，改 CSS 要 +1，不然手機吃到舊樣式。
 
 - 蟲的目標點在 `tuning.pest.leafTargets`：每個階段一串 `[x, y]`（512×768 原圖座標），每個點都要落在**這一階段與下一階段**的葉子上；換圖時要重驗，黏附時間 `attachSec`。舊的 `arriveRadius` 現在只用在「上方出生點避開植物正上方」那條帶狀區。蟲從畫面底部爬到葉子約 7～10 秒，比舊版（碰盆中心就扣）寬鬆很多。
@@ -41,6 +44,8 @@
 - 手機看到舊版時先強制重新整理；GitHub Pages 對檔案有約 10 分鐘快取。
 
 ## 變更日誌（新的在上）
+
+- 2026-11-29｜Claude｜v0.7 睿哥回報「花沒有接在莖上」：plant_4 補畫曇花花筒（右側葉節→花底，綠漸層到粉紫、下細上粗，花瓣保持在花筒前面）；新增 `tools/add_flower_tube.py`；圖片網址加 `ART_VERSION` 快取版本。
 
 - 2026-11-29｜Claude｜v0.6 收 Codex 曇花圖並上線：①驗收 5 張圖：皆 512×768 RGBA，盆栽逐像素對齊（差異僅在全透明像素），盆口無貼錯方塊；②驗收 Codex 改的 `leafTargets`（改成每階段 3～4 個葉上座標，`play.js` 的 leafTarget 依 slot 挑點）：18 個點在本階段與下一階段都落在葉子上；③「被照到了，長不動」原本會壓在開花圖上，改成固定在花的上方；④index.html `main.js?v=6`。Codex 這次沒寫日誌，由 Claude 代記。
 - 2026-11-29｜Codex｜重畫 plant_0～4 為曇花，並把 `tuning.pest.leafTargets` 改成葉上座標點。
