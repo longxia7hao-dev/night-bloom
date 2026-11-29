@@ -15,6 +15,18 @@ export function endingActions() {
 export function applyEndingAction(save, action) {
   return { ...save, night: action.night };
 }
+// Wrap a line to the given width (works for Chinese, which has no spaces, and English).
+function wrapText(ctx, text, maxWidth) {
+  const words = /\s/.test(text) ? text.split(/(\s+)/) : [...text];
+  const lines = []; let line = '';
+  for (const word of words) {
+    if (ctx.measureText(line + word).width > maxWidth && line.trim()) { lines.push(line.trim()); line = word.trimStart(); }
+    else line += word;
+  }
+  if (line.trim()) lines.push(line.trim());
+  return lines;
+}
+
 export function createResultScene(app, result) {
   let button, secondary, isNew = false, nightLabel = null;
   const ending = result.outcome === 'win' && result.night === NIGHT_COUNT;
@@ -55,7 +67,7 @@ export function createResultScene(app, result) {
         ctx.fillStyle = '#fff'; ctx.font = '30px system-ui, sans-serif';
         ctx.fillText(t('endingLine'), w / 2, h * 0.24, w - 50);
         const plantHeight = h * 0.32, plantWidth = plantHeight * 2 / 3;
-        drawArt(ctx, 'plant_4', w / 2 - plantWidth / 2, h * 0.27, plantWidth, plantHeight);
+        drawArt(ctx, 'plant_6', w / 2 - plantWidth / 2, h * 0.27, plantWidth, plantHeight);
         ctx.font = '36px system-ui, sans-serif';
         ctx.fillText(`${t('score')}  ${result.score}`, w / 2, h * 0.65, w - 50);
         ctx.fillText(`${t('best')}  ${app.save.best}`, w / 2, h * 0.71, w - 50);
@@ -70,6 +82,16 @@ export function createResultScene(app, result) {
       ctx.font = '36px system-ui, sans-serif'; ctx.fillText(`${t('score')}  ${result.score}`, w / 2, h * 0.44);
       ctx.fillText(`${t('best')}  ${app.save.best}`, w / 2, h * 0.51);
       if (isNew) { ctx.fillStyle = '#7ce0c3'; ctx.fillText(t('newBest'), w / 2, h * 0.58); }
+      // Keep players curious: after a win, hint at what tomorrow night brings; after a loss, a tip.
+      const teaser = result.outcome === 'win' && result.night < NIGHT_COUNT;
+      const boxY = h * 0.63, boxH = h * 0.2;
+      ctx.fillStyle = teaser ? 'rgba(124, 224, 195, 0.08)' : 'rgba(247, 210, 122, 0.08)';
+      ctx.fillRect(40, boxY, w - 80, boxH);
+      ctx.fillStyle = teaser ? '#7ce0c3' : '#f7d27a'; ctx.font = 'bold 32px system-ui, sans-serif';
+      ctx.fillText(teaser ? t('teaserTitle') : '💡', w / 2, boxY + 52);
+      ctx.fillStyle = '#e6e9f0'; ctx.font = '30px system-ui, sans-serif';
+      wrapText(ctx, t(teaser ? `teaser_${result.night + 1}` : 'tipLose'), w - 140).slice(0, 3)
+        .forEach((line, i) => ctx.fillText(line, w / 2, boxY + 104 + i * 42));
     },
   };
 }

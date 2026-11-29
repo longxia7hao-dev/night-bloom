@@ -3,6 +3,7 @@ export function createGameState({ tuning, isLampOnPlant }) {
   let growth = 0;
   let hp = tuning.hpMax;
   let kills = 0;
+  let bugPoints = 0;
   let combo = 0;
   let comboTimer = 0;
   let elapsed = 0;
@@ -47,19 +48,20 @@ export function createGameState({ tuning, isLampOnPlant }) {
     get firstBloomed() { return growth >= tuning.bloom.first; },
     pause() { paused = true; },
     resume() { paused = false; },
-    damage() {
+    damage(amount = 1) {
       if (paused || outcome) return;
-      hp = Math.max(0, hp - 1);
+      hp = Math.max(0, hp - amount);
       if (hp === 0) outcome = 'lose';
     },
-    registerKill() {
+    registerKill(points = 5) {
       if (paused || outcome) return;
       kills += 1;
+      bugPoints += points;
       combo = comboTimer > 0 ? combo + 1 : 1;
       comboTimer = tuning.combo.window;
     },
     score() {
-      return growth * 10 + kills * 5 + hp * 50 +
+      return growth * 10 + bugPoints + hp * 50 +
         (outcome === 'win' ? state.remaining * 2 + tuning.score.winBonus : 0);
     },
     computeScore() { return state.score(); },

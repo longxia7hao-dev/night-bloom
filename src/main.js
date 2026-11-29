@@ -191,10 +191,12 @@ if (testMode) {
     setTimeScale(n) { timeScale = Math.max(0, Math.min(100, n)); },
     forceOutcome(outcome) { scenes.current?.forceOutcome?.(outcome); },
     setGrowth(value) { scenes.current?.testSetGrowth?.(value); },
-    addPest(where) { scenes.current?.testAddPest?.(where); },
+    addPest(where, type) { scenes.current?.testAddPest?.(where, type); },
     disablePests() { scenes.current?.testDisablePests?.(); },
     setGlowDisabled(value) { scenes.current?.testSetGlowDisabled?.(value); },
-    injectPest(x, y) { scenes.current?.testInjectPest?.(x, y); },
+    injectPest(x, y, type) { scenes.current?.testInjectPest?.(x, y, type); },
+    start() { scenes.current?.testStart?.(); },
+    useTool(kind) { return scenes.current?.testUseTool?.(kind); },
   };
 }
 
