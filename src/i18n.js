@@ -40,7 +40,7 @@ export const STRINGS = {
     langName: "語言",
     gameCanvas: "遊戲畫面",
     tutorialHelp: "教學",
-    helpSymbol: "玩法",
+    helpSymbol: "玩法說明",
     muteOn: "聲音關閉",
     muteOff: "聲音開啟",
     title: "曇花一現",
