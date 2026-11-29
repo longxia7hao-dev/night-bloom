@@ -2,16 +2,19 @@
 // Everything here is data; pests.js / tools.js / play.js read it.
 
 // hp: swats needed. attachSec: time on the leaves before the bite. bite: HP lost per bite.
-// draw: 'art:<name>' uses a sprite from assets/web, otherwise an emoji glyph (placeholder until real art).
+// art: sprite name (assets/web/<art>.webp, drawn facing up, rotated to the heading). Optional animated strips
+//      <art>_move / <art>_jump / <art>_chew are played automatically when they exist in art-manifest.js.
+// fallback: what to draw until the art exists ('art:<name>' another sprite, an emoji, or a built-in shape).
+// motion: procedural micro-animation used on top (crawl, flutter, slither, scurry, hop, inch, float).
 export const BUG_TYPES = {
-  beetle: { speed: 48, hp: 1, attachSec: 2.2, bite: 1, size: 80, points: 10, draw: 'art:pest_beetle', avoidLight: true },
-  moth: { speed: 78, hp: 1, attachSec: 2.2, bite: 1, size: 80, points: 10, draw: 'art:pest_moth', snake: true, likesLight: true },
-  snail: { speed: 24, hp: 2, attachSec: 3.2, bite: 1, size: 74, points: 25, draw: '🐌', knockback: 90 },
-  aphid: { speed: 92, hp: 1, attachSec: 1.6, bite: 1, size: 34, points: 4, draw: 'aphid', swarm: 4 },
-  hopper: { speed: 0, hp: 1, attachSec: 2.0, bite: 1, size: 70, points: 15, draw: '🦗', hop: { rest: 1.3, time: 0.28, distance: 170 } },
-  caterpillar: { speed: 32, hp: 1, attachSec: 1.1, bite: 1, size: 72, points: 20, draw: '🐛' },
-  boss: { speed: 58, hp: 4, attachSec: 3.5, bite: 2, size: 150, points: 120, draw: 'art:pest_moth', snake: true, knockback: 140, boss: true },
-  firefly: { speed: 120, hp: 1, size: 40, points: 0, draw: 'firefly', friendly: true },
+  beetle: { speed: 48, hp: 1, attachSec: 2.2, bite: 1, size: 80, points: 10, art: 'pest_beetle', motion: 'crawl', avoidLight: true },
+  moth: { speed: 78, hp: 1, attachSec: 2.2, bite: 1, size: 80, points: 10, art: 'pest_moth', motion: 'flutter', snake: true, likesLight: true },
+  snail: { speed: 24, hp: 2, attachSec: 3.2, bite: 1, size: 74, points: 25, art: 'pest_snail', fallback: '🐌', motion: 'slither', knockback: 90 },
+  aphid: { speed: 92, hp: 1, attachSec: 1.6, bite: 1, size: 34, points: 4, art: 'pest_aphid', fallback: 'aphid', motion: 'scurry', swarm: 4 },
+  hopper: { speed: 0, hp: 1, attachSec: 2.0, bite: 1, size: 70, points: 15, art: 'pest_hopper', fallback: '🦗', motion: 'hop', hop: { rest: 1.3, time: 0.28, distance: 170 } },
+  caterpillar: { speed: 32, hp: 1, attachSec: 1.1, bite: 1, size: 72, points: 20, art: 'pest_caterpillar', fallback: '🐛', motion: 'inch' },
+  boss: { speed: 58, hp: 4, attachSec: 3.5, bite: 2, size: 150, points: 120, art: 'pest_boss', fallback: 'art:pest_moth', motion: 'flutter', snake: true, knockback: 140, boss: true },
+  firefly: { speed: 120, hp: 1, size: 40, points: 0, art: 'pest_firefly', fallback: 'firefly', motion: 'float', friendly: true },
 };
 
 export const TOOLS = {

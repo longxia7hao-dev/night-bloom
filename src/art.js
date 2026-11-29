@@ -47,6 +47,10 @@ export function artLoadStatus() {
     [name, { available: entry.available, naturalWidth: images.get(name)?.naturalWidth ?? 0 }]));
 }
 
+export function artInfo(name) {
+  return artManifest[name] ?? null;
+}
+
 export function getArt(name) {
   return images.get(name) ?? null;
 }
@@ -58,7 +62,12 @@ export function drawArt(ctx, name, x, y, w, h, opts = {}) {
   ctx.save();
   if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
   if (image) {
-    ctx.drawImage(image, x, y, w, h);
+    // Sprite strips: `frames` square frames laid out left to right; opts.frame picks one.
+    const frames = entry.frames ?? 1;
+    if (frames > 1) {
+      const fw = image.naturalWidth / frames, f = ((Math.floor(opts.frame ?? 0) % frames) + frames) % frames;
+      ctx.drawImage(image, f * fw, 0, fw, image.naturalHeight, x, y, w, h);
+    } else ctx.drawImage(image, x, y, w, h);
   } else {
     const stage = /^plant_([0-6])$/.exec(name);
     const fraction = stage ? Math.min(1, 0.35 + Number(stage[1]) * 0.11) : 1;

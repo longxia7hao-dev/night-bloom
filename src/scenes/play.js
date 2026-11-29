@@ -1,4 +1,4 @@
-import { drawArt } from '../art.js';
+import { drawArt, getArt, artInfo } from '../art.js';
 import { eventToStage } from '../scale.js';
 import { tuning } from '../game/tuning.js';
 import { applyNight } from '../game/nights.js';
@@ -18,39 +18,87 @@ import { createAdsHooks } from '../game/ads-hooks.js';
 
 const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 
-// Draw one bug at its position. Sprites rotate with the heading; emoji stay upright and mirror instead.
+// Procedural micro-animation: returns { rot, sx, sy, lift } for a bug this frame.
+// `t` is the bug's own clock so neighbours do not move in lockstep.
+function motionPose(type, pest, t) {
+  const pose = { rot: 0, sx: 1, sy: 1, lift: 0 };
+  if (pest.attached > 0) {
+    // Chewing on the leaf: quick head-bob and a little pulse.
+    pose.rot = Math.sin(t * 18) * 0.14; pose.sx = pose.sy = 1 + Math.abs(Math.sin(t * 9)) * 0.06;
+    return pose;
+  }
+  switch (type.motion) {
+    case 'crawl': pose.rot = Math.sin(t * 14) * 0.12; pose.sx = 1 + Math.sin(t * 28) * 0.05; pose.sy = 1 - Math.sin(t * 28) * 0.05; break;
+    case 'flutter': pose.sx = 0.72 + 0.28 * Math.abs(Math.sin(t * 20)); pose.lift = 6 + Math.sin(t * 6) * 5; break;
+    case 'slither': pose.sy = 1 + Math.sin(t * 4.5) * 0.1; pose.sx = 1 - Math.sin(t * 4.5) * 0.05; break;
+    case 'scurry': pose.rot = Math.sin(t * 42) * 0.22; pose.sy = 1 + Math.sin(t * 42) * 0.08; break;
+    case 'inch': pose.sy = 1 + Math.sin(t * 7) * 0.16; pose.sx = 1 - Math.sin(t * 7) * 0.07; pose.rot = Math.sin(t * 3.5) * 0.06; break;
+    case 'hop': {
+      const hop = type.hop;
+      if (pest.air > 0) {
+        const k = 1 - pest.air / hop.time; // 0 → 1 across the leap
+        pose.lift = Math.sin(Math.PI * k) * 48; pose.sy = 1.18; pose.sx = 0.86;
+      } else if (pest.rest > hop.rest - 0.12) { pose.sy = 0.8; pose.sx = 1.18; } // landing squash
+      else if (pest.rest < 0.18) { pose.sy = 0.85; pose.sx = 1.12; } // crouch before the jump
+      else { pose.sy = 1 + Math.sin(t * 4) * 0.03; }
+      break;
+    }
+    default: break;
+  }
+  return pose;
+}
+
+// Draw one bug. Real art (facing up) rotates with the heading and plays <art>_move/_jump/_chew strips if
+// they exist; until then the fallback (another sprite, an emoji, or a built-in shape) is used. Either way
+// the procedural pose above is applied, so everything crawls, flaps and hops.
 export function drawBug(ctx, pest, clock = 0) {
   const type = BUG_TYPES[pest.type] ?? BUG_TYPES.beetle;
   const size = type.size;
+  const t = clock + (pest.leafSlot ?? 0) * 7.3;
+  const pose = motionPose(type, pest, t);
+  const heading = Math.atan2(pest.dy, pest.dx) + Math.PI / 2;
+  const anim = pest.attached > 0 ? 'chew' : pest.air > 0 ? 'jump' : 'move';
+  const strip = `${type.art}_${anim}`;
+  const sprite = getArt(strip) ? strip : getArt(type.art) ? type.art : type.fallback?.startsWith('art:') ? type.fallback.slice(4) : null;
+  // Soft ground shadow (stays on the ground while a hopper is in the air).
+  if (type.motion !== 'float') {
+    ctx.save(); ctx.globalAlpha = 0.28 * (1 - Math.min(0.6, pose.lift / 80)); ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(pest.x, pest.y + size * 0.28, size * 0.32 * (1 - pose.lift / 160), size * 0.12, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
   ctx.save();
-  ctx.translate(pest.x, pest.y);
-  if (pest.air > 0) ctx.translate(0, -18); // hoppers lift off the ground mid-leap
-  if (type.draw.startsWith('art:')) {
-    ctx.rotate(Math.atan2(pest.dy, pest.dx) + Math.PI / 2);
+  ctx.translate(pest.x, pest.y - pose.lift);
+  if (sprite) {
+    ctx.rotate(heading + pose.rot);
+    ctx.scale(pose.sx, pose.sy);
     if (type.boss) { ctx.shadowColor = '#c58cff'; ctx.shadowBlur = 28; }
-    drawArt(ctx, type.draw.slice(4), -size / 2, -size / 2, size, size);
-  } else if (type.draw === 'aphid') {
+    const fps = artInfo(sprite)?.fps ?? 10;
+    drawArt(ctx, sprite, -size / 2, -size / 2, size, size, { frame: t * fps });
+  } else if (type.fallback === 'aphid') {
+    ctx.rotate(heading + pose.rot); ctx.scale(pose.sx, pose.sy);
     ctx.fillStyle = '#9ed36a'; ctx.strokeStyle = '#3f6b2a'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.ellipse(0, 0, size * 0.28, size * 0.36, Math.atan2(pest.dy, pest.dx) + Math.PI / 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  } else if (type.draw === 'firefly') {
+    ctx.beginPath(); ctx.ellipse(0, 0, size * 0.28, size * 0.36, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#20301a'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * size * 0.1, -size * 0.2, 2.2, 0, Math.PI * 2); ctx.fill(); }
+  } else if (type.fallback === 'firefly') {
     const pulse = 0.7 + 0.3 * Math.sin(clock * 9 + pest.age * 3);
     const g = ctx.createRadialGradient(0, 0, 0, 0, 0, size);
     g.addColorStop(0, `rgba(255, 246, 150, ${pulse})`); g.addColorStop(0.35, `rgba(220, 255, 120, ${0.55 * pulse})`); g.addColorStop(1, 'rgba(200, 255, 120, 0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, size, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fffbd0'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
   } else {
-    if (pest.dx > 0.1) ctx.scale(-1, 1);
+    // Emoji placeholder: stays upright, mirrors to face its direction, still squashes and wobbles.
+    ctx.rotate(pose.rot);
+    ctx.scale((pest.dx > 0.1 ? -1 : 1) * pose.sx, pose.sy);
     ctx.font = `${size}px ${EMOJI_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(type.draw, 0, 0);
+    ctx.fillText(type.fallback ?? '🐞', 0, 0);
   }
   ctx.restore();
-  if (type.boss) {
+  if (type.boss && !getArt(type.art)) {
     ctx.save(); ctx.font = `44px ${EMOJI_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('👑', pest.x, pest.y - size * 0.55); ctx.restore();
+    ctx.fillText('👑', pest.x, pest.y - pose.lift - size * 0.55); ctx.restore();
   }
   if (pest.hurt > 0) {
     ctx.save(); ctx.strokeStyle = '#fff'; ctx.globalAlpha = pest.hurt / 0.35; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.arc(pest.x, pest.y, size * 0.55, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.arc(pest.x, pest.y - pose.lift, size * 0.55, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
   }
   if (pest.maxHp > 1) {
     // Pips for bugs that take several swats.
@@ -417,7 +465,9 @@ export function createPlayScene(app) {
       for (const g of tools.geckos) {
         ctx.save(); ctx.translate(g.x, g.y); if (g.dx > 0) ctx.scale(-1, 1);
         ctx.font = `76px ${EMOJI_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.rotate(Math.sin(clock * 14) * 0.08); ctx.fillText(TOOLS.gecko.icon, 0, 0); ctx.restore();
+        // Scuttle: quick side-to-side body sway with a slight stretch on each step.
+        ctx.rotate(Math.sin(clock * 16) * 0.14); ctx.scale(1 + Math.sin(clock * 32) * 0.05, 1 - Math.sin(clock * 32) * 0.05);
+        ctx.fillText(TOOLS.gecko.icon, 0, 0); ctx.restore();
       }
       for (const pest of pests.pests) {
         if (BUG_TYPES[pest.type]?.friendly) drawBug(ctx, pest, clock); // fireflies glow in the dark
