@@ -1,7 +1,7 @@
 import { artManifest } from "./art-manifest.js";
 
 // Bump when any file in assets/web changes, so phones do not keep the old picture.
-const ART_VERSION = 2;
+const ART_VERSION = "8fcc05b8a3";
 const images = new Map();
 const warned = new Set();
 let loading;

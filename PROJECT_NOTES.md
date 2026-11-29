@@ -28,7 +28,7 @@
 
 ## 踩坑與注意事項
 
-- 換 `assets/web/` 的圖要把 `src/art.js` 的 `ART_VERSION` +1（圖片網址帶 `?v=`），同時 index.html 的 `main.js?v=` 也 +1。
+- **每次 push 前跑 `python3 tools/stamp_versions.py`**：依內容雜湊，自動更新 index.html 的 import map（所有 `src/**/*.js` 帶 `?v=`）、main.js／main.css 版本，以及 `src/art.js` 的 `ART_VERSION`（圖檔雜湊）。之前只有 main.js 有版本，被它 import 的模組沒有，所以手機會吃到舊的 art.js、看不到新圖（2026-11-29 花筒更新時發生）。仍有一層無解：GitHub Pages 給 index.html 本身 max-age=600，最壞要等 10 分鐘。
 - plant_4 開花圖：Codex 原圖的花沒接在莖上（直接疊在葉子上方）。已用 `tools/add_flower_tube.py` 從右側葉節畫一條綠轉粉紫的彎曲花筒接到花底；若 Codex 重畫開花圖，記得花要由葉緣長出的長花筒托著。
 
 - HUD 按鈕在 720 寬的舞台裡、手機上會被縮成約 0.5 倍，所以 CSS 字級要寫成實際想看到的兩倍左右。`index.html` 的 css/js 有 `?v=N`，改 CSS 要 +1，不然手機吃到舊樣式。
@@ -44,6 +44,8 @@
 - 手機看到舊版時先強制重新整理；GitHub Pages 對檔案有約 10 分鐘快取。
 
 ## 變更日誌（新的在上）
+
+- 2026-11-29｜Claude｜v0.8 睿哥手機截圖仍是沒有花筒的舊圖 → 查出被 import 的 JS 模組沒有快取版本。新增 `tools/stamp_versions.py`（import map＋內容雜湊）；本機驗證 29 個模組與所有圖片網址都帶 `?v=`、console 無錯。
 
 - 2026-11-29｜Claude｜v0.7 睿哥回報「花沒有接在莖上」：plant_4 補畫曇花花筒（右側葉節→花底，綠漸層到粉紫、下細上粗，花瓣保持在花筒前面）；新增 `tools/add_flower_tube.py`；圖片網址加 `ART_VERSION` 快取版本。
 
