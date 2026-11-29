@@ -28,10 +28,10 @@ export const artManifest = {
     "height": 768,
     "opaque": false,
     "available": true,
-    "sourceSha256": "fb591323fcd45d103e8f93866ef59678d7461afe584507fec28ff504c53c5d77",
-    "sourceBytes": 73843,
-    "outputSha256": "2e364bbf64547ca511390996476af2c1c8fe857ca2f2add84ee515f2ddf3f165",
-    "outputBytes": 49436
+    "sourceSha256": "f51b22d7549212467129e847afd02dbda67922919cff62134622997356fb0018",
+    "sourceBytes": 79121,
+    "outputSha256": "9ab5d4ac97599c0c84476bb85b9e615788024e7954580901bfe4a34570dccf58",
+    "outputBytes": 55596
   },
   "plant_1": {
     "filename": "plant_1.webp",
@@ -39,10 +39,10 @@ export const artManifest = {
     "height": 768,
     "opaque": false,
     "available": true,
-    "sourceSha256": "8fe113468d53726b1b6a3bfa2d8876a054e559c630e4f83347da89790a630b3d",
-    "sourceBytes": 99045,
-    "outputSha256": "3aa2e257ddf3a358ad84613dd3e4e0da3afb08b1f451dbe89d284a763a776cdc",
-    "outputBytes": 67280
+    "sourceSha256": "6319cf2d2b839e1356723e4635eae58673bf642c31e31db69f21cb991cb152c6",
+    "sourceBytes": 102379,
+    "outputSha256": "a54ac749be2df2e0406f43c85aa39464604db00462467830549895dc8110fbfd",
+    "outputBytes": 72118
   },
   "plant_2": {
     "filename": "plant_2.webp",
@@ -50,10 +50,10 @@ export const artManifest = {
     "height": 768,
     "opaque": false,
     "available": true,
-    "sourceSha256": "b59cb4ca0762c3bea88e552e22c867e301bb2431132d8ee07644448a301f2a66",
-    "sourceBytes": 134011,
-    "outputSha256": "31b65a69995145f91fa551ad5438fca3dbf60c4fefe2e0c5d48421ee1a0cdb2e",
-    "outputBytes": 92010
+    "sourceSha256": "bafdcd3a4e447ef01fa1dfb46f070744183c9b7df114f5d5939b506103f4b71d",
+    "sourceBytes": 146827,
+    "outputSha256": "30238c94ce49f93379c4928c21be8b22d2ae196c34bc51b0bcc8438e3a69f41a",
+    "outputBytes": 101790
   },
   "plant_3": {
     "filename": "plant_3.webp",
@@ -61,10 +61,10 @@ export const artManifest = {
     "height": 768,
     "opaque": false,
     "available": true,
-    "sourceSha256": "31d36d39dbf5d41d8d9c13cde1a4ab6a829510cf8ecf692b12fe0998bf2aad7a",
-    "sourceBytes": 152675,
-    "outputSha256": "9748e778d894f4cf32fc395b4f276efc2354a609784989fbb0becfe8da7763ec",
-    "outputBytes": 108350
+    "sourceSha256": "dca25b523027932f5a1e63ff0462f5ac6f4da804d6aabc845990fd37c4793bc3",
+    "sourceBytes": 191643,
+    "outputSha256": "54bc3c4fd71b9c97e9a305bf5e9524309159c4ef563f40eec83608b30c983d8e",
+    "outputBytes": 133306
   },
   "plant_4": {
     "filename": "plant_4.webp",
@@ -72,10 +72,10 @@ export const artManifest = {
     "height": 768,
     "opaque": false,
     "available": true,
-    "sourceSha256": "2d7479c66393ebbacaa02c82d321b0560a2142aa20d2380fb10a344f5022034f",
-    "sourceBytes": 196412,
-    "outputSha256": "497ba5b13a5b8aba133f0de632a8029ec8a943e565c0d5c176af807d0f859bcd",
-    "outputBytes": 143718
+    "sourceSha256": "2d4a1be520a44e4ef8898064e13e19a308c8e20c71c3b55543eb2a15532175bc",
+    "sourceBytes": 257524,
+    "outputSha256": "fad249ae186e81c4d10f6da5cf77d5069c76cd805770879080b4471be9af3109",
+    "outputBytes": 178142
   },
   "pest_beetle": {
     "filename": "pest_beetle.webp",

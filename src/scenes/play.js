@@ -24,9 +24,11 @@ export function createPlayScene(app) {
   let previousHp = tuning.hpMax, endTime = 0, forcedOutcome = null, pestsDisabled = false, testGlowDisabled = false;
   const state = createGameState({ tuning, isLampOnPlant: () => lamp.isOnPlant(layout.anchor) });
   function leafTarget(slot) {
-    const t = tuning.pest.leafTargets[plant.stage];
-    return { x: layout.anchor.x + slot * t.spread * layout.plantScale,
-      y: layout.potBottom - (tuning.presentation.plantHeight - t.y) * layout.plantScale };
+    const points = tuning.pest.leafTargets[plant.stage];
+    const index = Math.min(points.length - 1, Math.floor((slot + 1) / 2 * points.length));
+    const [x, y] = points[index];
+    return { x: layout.anchor.x + (x - tuning.presentation.plantWidth / 2) * layout.plantScale,
+      y: layout.potBottom - (tuning.presentation.plantHeight - y) * layout.plantScale };
   }
   const pests = createPests({ tuning, state, getLayout: () => ({ width: size.w, height: size.h, anchor: layout.anchor, leafTarget }) });
   let clock = 0;
@@ -238,7 +240,8 @@ export function createPlayScene(app) {
         if (staring) {
           ctx.setLineDash([]); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(clock * 6);
           ctx.fillStyle = '#ffd9b8'; ctx.font = 'bold 36px system-ui, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(t('tooBright'), layout.anchor.x, layout.anchor.y - tuning.lamp.plantRadius - 16);
+          // Sit above the tallest (bloom) stage so the label never covers the flower.
+          ctx.fillText(t('tooBright'), layout.anchor.x, Math.min(layout.anchor.y - tuning.lamp.plantRadius - 16, layout.potBottom - (tuning.presentation.plantHeight - 120) * layout.plantScale));
         }
         ctx.restore();
       }
