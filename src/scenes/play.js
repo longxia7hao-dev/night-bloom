@@ -229,6 +229,19 @@ export function createPlayScene(app) {
         ctx.beginPath(); ctx.arc(lamp.x, lamp.y, tuning.lamp.radius, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       }
       plant.drawSilhouette(ctx, layout, lamp, !testGlowDisabled && !forcedOutcome && glowTarget(state, tuning));
+      // Show the "don't look" zone: faint while growing, warm with a label while the lamp is staring at it.
+      if (!state.outcome && !forcedOutcome) {
+        const staring = state.lampOnPlant;
+        ctx.save(); ctx.setLineDash([14, 12]); ctx.lineWidth = 3;
+        ctx.strokeStyle = staring ? '#f7a36b' : '#c9d6ff'; ctx.globalAlpha = staring ? 0.55 : 0.12;
+        ctx.beginPath(); ctx.arc(layout.anchor.x, layout.anchor.y, tuning.lamp.plantRadius, 0, Math.PI * 2); ctx.stroke();
+        if (staring) {
+          ctx.setLineDash([]); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(clock * 6);
+          ctx.fillStyle = '#ffd9b8'; ctx.font = 'bold 26px system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(t('tooBright'), layout.anchor.x, layout.anchor.y - tuning.lamp.plantRadius - 16);
+        }
+        ctx.restore();
+      }
       for (const pest of pests.pests) {
         if (!(pest.attached > 0) || pests.isInLight(pest, lamp)) continue;
         const side = tuning.pest.spriteSize, wiggle = Math.sin(clock * 30) * 0.15;

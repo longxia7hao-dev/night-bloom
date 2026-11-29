@@ -1,7 +1,8 @@
 import { SAVE_KEY } from "./config.js";
 
 const defaults = () => ({
-  lang: "en",
+  // First visit follows the device language; the language chip still overrides it.
+  lang: typeof navigator !== "undefined" && /^zh/i.test(navigator.language || "") ? "zh-TW" : "en",
   muted: false,
   best: 0,
   tutorialSeen: false,

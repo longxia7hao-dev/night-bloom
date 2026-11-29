@@ -10,15 +10,16 @@ export const STRINGS = {
     helpSymbol: "?",
     muteOn: "Sound off",
     muteOff: "Sound on",
-    title: "One Lamp",
-    tutorialSkip: "Tap to skip", tutorialContinue: "Tap to play", tutorial1: "Light off the plant — it grows", tutorial2: "Light on a bug — tap it", tutorialSteady: "Hold the light still to swat — too fast and it misses.", steadyDismiss: "Tap here to continue", steadyToast: "Too fast! Hold the light still, then tap.",
-    win: "It bloomed!", lose: "The bugs won", dawn: "Dawn broke before it bloomed", newBest: "New best!", reviveOffer: "Watch an ad for +1 leaf", reviveNo: "No thanks",
+    title: "Night Bloom",
+    tutorialSkip: "Tap to skip", tutorialContinue: "Tap to play", tutorial1: "A night bloom hates light — keep the lamp away", tutorial2: "Bug on the leaves? Light it, then tap", tutorialSteady: "Hold the light still to swat — too fast and it misses.", steadyDismiss: "Tap here to continue", steadyToast: "Too fast! Hold the light still, then tap.",
+    win: "It bloomed!", lose: "The bugs ate it", dawn: "Dawn came — it never got its night", newBest: "New best!", reviveOffer: "Watch an ad for +1 leaf", reviveNo: "No thanks",
     play: "Play",
-    howTo: "Tap the moving spark. One short round.",
+    howTo: "Keep the light off so it grows; swat bugs that climb onto the leaves.",
+    tooBright: "Too bright — it won't grow",
     nightLabel: "Night {n}",
     nextNight: "Go to Night {n}",
-    endingHeadline: "All seven nights — it made it!",
-    endingLine: "You kept the lamp steady to the end.",
+    endingHeadline: "Seven nights — the night bloom opened!",
+    endingLine: "You guarded it without staring at it.",
     restartFromNight1: "Start over from Night 1",
     replayNight7: "Play Night 7 again",
     hudCombo: "Combo",
@@ -42,15 +43,16 @@ export const STRINGS = {
     helpSymbol: "?",
     muteOn: "聲音關閉",
     muteOff: "聲音開啟",
-    title: "別盯著它長",
-    tutorialSkip: "點一下跳過", tutorialContinue: "點一下開始", tutorial1: "燈移開，植物才會長", tutorial2: "燈照到蟲，就拍它", tutorialSteady: "燈要穩住才打得到，移太快會落空。", steadyDismiss: "點這裡繼續", steadyToast: "太快了！燈先停穩再點。",
-    win: "開花了！", lose: "被蟲吃光了", dawn: "天亮了，還沒開花", newBest: "新紀錄！", reviveOffer: "看廣告，多一片葉", reviveNo: "不用了",
+    title: "曇花一現",
+    tutorialSkip: "點一下跳過", tutorialContinue: "點一下開始", tutorial1: "曇花怕光，燈移開它才會長", tutorial2: "蟲爬上葉子？用燈照到牠再拍", tutorialSteady: "燈要穩住才打得到，移太快會落空。", steadyDismiss: "點這裡繼續", steadyToast: "太快了！燈先停穩再點。",
+    win: "曇花開了！", lose: "被蟲吃光了", dawn: "天亮了，曇花沒開成", newBest: "新紀錄！", reviveOffer: "看廣告，多一片葉", reviveNo: "不用了",
     play: "開始",
-    howTo: "點移動中的光點。一局很短。",
+    howTo: "燈移開讓曇花長，爬上葉子的蟲要拍掉。",
+    tooBright: "被照到了，長不動",
     nightLabel: "第 {n} 夜",
     nextNight: "前往第 {n} 夜",
-    endingHeadline: "七個夜晚都撐過了，它開花了！",
-    endingLine: "你把燈穩穩守到最後。",
+    endingHeadline: "撐過七個夜晚，曇花終於一現！",
+    endingLine: "你守住了它，卻沒有一直盯著它。",
     restartFromNight1: "從第 1 夜重新開始",
     replayNight7: "再玩第 7 夜",
     hudCombo: "連擊",
@@ -88,6 +90,7 @@ export function setLang(next) {
   if (next === lang) return lang;
   lang = next;
   document.documentElement.lang = next === "zh-TW" ? "zh-Hant-TW" : "en";
+  document.title = next === "zh-TW" ? "曇花一現 Night Bloom" : "Night Bloom 曇花一現";
   for (const fn of listeners) fn(lang);
   return lang;
 }
