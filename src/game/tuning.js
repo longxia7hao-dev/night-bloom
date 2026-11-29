@@ -4,7 +4,12 @@ const matureLeafTargets = [[145, 447], [225, 337], [284, 357], [368, 442]];
 // Starting values from SPEC §1.8; intentionally mutable for future tuning.
 export const tuning = {
   roundSeconds: 200, // SPEC §1.8: dawn limit
-  growthRate: 1.15, // SPEC §1.8: growth per second
+  growthRate: 2.2, // 2026-11-29: two blooms per night (goal 200), so roughly double the old 1.15
+  // 2026-11-29 睿哥: each night grows two flowers. The first opens at `first`; from then on bugs come
+  // faster and more at once; the night is won when the second opens at `goal`.
+  bloom: { first: 100, goal: 200, spawnMul: 0.6, extraAlive: 2, bannerSec: 2.8 },
+  // Growth needed to reach each plant art stage: 0-3 grow, 4 = first flower, 5 = second bud, 6 = both open.
+  stageThresholds: [0, 20, 45, 70, 100, 150, 200],
   hpMax: 3, // SPEC §1.8: starting health
   lamp: {
     radius: 150, // SPEC §1.8: light radius
@@ -23,6 +28,8 @@ export const tuning = {
       [[235, 444], [245, 460], [255, 465]],
       [[226, 377], [309, 444], [354, 409]],
       [[161, 452], [222, 343], [279, 390], [365, 461]],
+      matureLeafTargets,
+      matureLeafTargets,
       matureLeafTargets,
       matureLeafTargets,
     ],

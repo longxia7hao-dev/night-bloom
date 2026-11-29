@@ -38,12 +38,13 @@ export function createGameState({ tuning, isLampOnPlant }) {
         const before = growthHoldTimer;
         growthHoldTimer = Math.min(tuning.lamp.growthHoldDelay, before + dt);
         const growingTime = Math.max(0, dt - Math.max(0, tuning.lamp.growthHoldDelay - before));
-        growth = Math.min(100, growth + tuning.growthRate * growingTime);
+        growth = Math.min(tuning.bloom.goal, growth + tuning.growthRate * growingTime);
       }
-      if (growth >= 100) outcome = 'win';
+      if (growth >= tuning.bloom.goal) outcome = 'win';
       else if (elapsed >= tuning.roundSeconds) outcome = 'dawn';
     },
-    testSetGrowth(value) { growth = Math.max(0, Math.min(100, value)); },
+    testSetGrowth(value) { growth = Math.max(0, Math.min(tuning.bloom.goal, value)); },
+    get firstBloomed() { return growth >= tuning.bloom.first; },
     pause() { paused = true; },
     resume() { paused = false; },
     damage() {
@@ -63,8 +64,13 @@ export function createGameState({ tuning, isLampOnPlant }) {
     },
     computeScore() { return state.score(); },
     spawnInterval() {
-      return tuning.spawn.startInterval +
-        (tuning.spawn.endInterval - tuning.spawn.startInterval) * (growth / 100);
+      // Ramps from start to end while the first flower grows; after it opens, bugs come faster still.
+      const ramp = Math.min(growth, tuning.bloom.first) / tuning.bloom.first;
+      const base = tuning.spawn.startInterval + (tuning.spawn.endInterval - tuning.spawn.startInterval) * ramp;
+      return growth >= tuning.bloom.first ? base * tuning.bloom.spawnMul : base;
+    },
+    maxAlive() {
+      return tuning.spawn.maxAlive + (growth >= tuning.bloom.first ? tuning.bloom.extraAlive : 0);
     },
   };
   return state;

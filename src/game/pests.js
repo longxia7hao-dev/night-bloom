@@ -25,7 +25,7 @@ export function createPests({ tuning, state, getLayout, rng = Math.random, onArr
     dt = Math.max(0, Math.min(dt, tuning.sim.maxDt));
     spawnTimer += dt;
     if (spawnTimer >= state.spawnInterval()) {
-      if (pests.length < tuning.spawn.maxAlive) { spawn(); spawnTimer = 0; }
+      if (pests.length < (state.maxAlive ? state.maxAlive() : tuning.spawn.maxAlive)) { spawn(); spawnTimer = 0; }
       else spawnTimer = state.spawnInterval();
     }
     const { leafTarget } = getLayout();

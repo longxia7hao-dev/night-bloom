@@ -1,14 +1,14 @@
 import { artManifest } from "./art-manifest.js";
 
 // Bump when any file in assets/web changes, so phones do not keep the old picture.
-const ART_VERSION = "8fcc05b8a3";
+const ART_VERSION = "5e3334d62b";
 const images = new Map();
 const warned = new Set();
 let loading;
 const colors = {
   bg_landscape: "#343d58", bg_portrait: "#514367",
   plant_0: "#71925a", plant_1: "#619b60", plant_2: "#4ba66b",
-  plant_3: "#368b69", plant_4: "#287459",
+  plant_3: "#368b69", plant_4: "#287459", plant_5: "#287459", plant_6: "#287459",
   pest_beetle: "#a65d4e", pest_moth: "#9a7ab0",
   icon_leaf: "#70b85c", icon_lamp: "#d6a84c",
 };
@@ -60,8 +60,8 @@ export function drawArt(ctx, name, x, y, w, h, opts = {}) {
   if (image) {
     ctx.drawImage(image, x, y, w, h);
   } else {
-    const stage = /^plant_([0-4])$/.exec(name);
-    const fraction = stage ? 0.35 + Number(stage[1]) * 0.16 : 1;
+    const stage = /^plant_([0-6])$/.exec(name);
+    const fraction = stage ? Math.min(1, 0.35 + Number(stage[1]) * 0.11) : 1;
     const blockHeight = h * fraction;
     ctx.fillStyle = colors[name];
     ctx.fillRect(x, y + h - blockHeight, w, blockHeight);

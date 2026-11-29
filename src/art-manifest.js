@@ -77,6 +77,22 @@ export const artManifest = {
     "outputSha256": "fad249ae186e81c4d10f6da5cf77d5069c76cd805770879080b4471be9af3109",
     "outputBytes": 178142
   },
+  "plant_5": {
+    "filename": "plant_5.webp",
+    "width": 512,
+    "height": 768,
+    "opaque": false,
+    "available": true,
+    "note": "placeholder from tools/make_second_bloom.py until Codex draws it"
+  },
+  "plant_6": {
+    "filename": "plant_6.webp",
+    "width": 512,
+    "height": 768,
+    "opaque": false,
+    "available": true,
+    "note": "placeholder from tools/make_second_bloom.py until Codex draws it"
+  },
   "pest_beetle": {
     "filename": "pest_beetle.webp",
     "width": 160,

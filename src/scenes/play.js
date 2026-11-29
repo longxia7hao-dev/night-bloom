@@ -31,7 +31,7 @@ export function createPlayScene(app) {
       y: layout.potBottom - (tuning.presentation.plantHeight - y) * layout.plantScale };
   }
   const pests = createPests({ tuning, state, getLayout: () => ({ width: size.w, height: size.h, anchor: layout.anchor, leafTarget }) });
-  let clock = 0;
+  let clock = 0, bloomBanner = 0, firstBloomSeen = false;
   let paused = document.hidden || !document.hasFocus(), menuOpen = false, activePointer = null, ending = false;
   const ads = createAdsHooks(app.ads, app.recordAdCall);
   let nightLabel = null, toastTime = 0;
@@ -200,6 +200,8 @@ export function createPlayScene(app) {
       const previousStage = plant.stage;
       plant.update(dt, state.growth, outcome, !forcedOutcome && glowTarget(state, tuning));
       if (plant.stage > previousStage) app.audio.play('stage');
+      if (!firstBloomSeen && state.firstBloomed && !state.outcome) { firstBloomSeen = true; bloomBanner = tuning.bloom.bannerSec; app.audio.play('win'); }
+      bloomBanner = Math.max(0, bloomBanner - dt);
       for (let i = effects.length - 1; i >= 0; i--) {
         effects[i].age += dt;
         if (effects[i].age >= tuning.effects.duration) effects.splice(i, 1);
@@ -297,7 +299,21 @@ export function createPlayScene(app) {
       }
       drawArt(ctx, 'plant_0', current.w / 2 - 178, 10, 36, 54);
       ctx.fillStyle = '#252b35'; ctx.fillRect(current.w / 2 - 135, 22, 270, 28);
-      ctx.fillStyle = '#70b85c'; ctx.fillRect(current.w / 2 - 129, 28, 258 * state.growth / 100, 16);
+      ctx.fillStyle = '#70b85c'; ctx.fillRect(current.w / 2 - 129, 28, 258 * state.growth / tuning.bloom.goal, 16);
+      // Two flower marks on the bar: halfway (first bloom) and the end (second bloom = win).
+      for (const [mark, done] of [[tuning.bloom.first, state.growth >= tuning.bloom.first], [tuning.bloom.goal, state.growth >= tuning.bloom.goal]]) {
+        const mx = current.w / 2 - 129 + 258 * mark / tuning.bloom.goal;
+        ctx.save(); ctx.beginPath(); ctx.arc(mx, 36, 11, 0, Math.PI * 2);
+        ctx.fillStyle = done ? '#fff7e8' : '#252b35'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = done ? '#f2c6d4' : '#7d8597'; ctx.stroke(); ctx.restore();
+      }
+      if (bloomBanner > 0) {
+        const fade = Math.min(1, bloomBanner / 0.4, (tuning.bloom.bannerSec - bloomBanner) / 0.3);
+        ctx.save(); ctx.globalAlpha = fade; ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(12, 14, 22, 0.78)'; ctx.fillRect(40, 168, current.w - 80, 112);
+        ctx.fillStyle = '#fff7e8'; ctx.font = 'bold 40px system-ui, sans-serif'; ctx.fillText(t('firstBloom'), current.w / 2, 214, current.w - 100);
+        ctx.fillStyle = '#f7a36b'; ctx.font = 'bold 30px system-ui, sans-serif'; ctx.fillText(t('moreBugs'), current.w / 2, 260, current.w - 100);
+        ctx.restore();
+      }
       ctx.save(); ctx.fillStyle = '#fff'; ctx.font = 'bold 30px system-ui, sans-serif'; ctx.textAlign = 'center';
       const text = formatNight(night), textWidth = ctx.measureText(text).width;
       nightLabel = { text, rect: { x: current.w / 2 - textWidth / 2, y: 64, width: textWidth, height: 34 } };

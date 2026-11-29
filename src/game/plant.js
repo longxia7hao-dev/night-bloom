@@ -1,5 +1,6 @@
 import { drawArt } from '../art.js';
 import { darknessAlpha } from './darkness.js';
+import { tuning as defaultTuning } from './tuning.js';
 
 export function silhouetteAlpha(brightness) {
   return Math.max(0, Math.min(1, (brightness - (1 - darknessAlpha)) / darknessAlpha));
@@ -9,8 +10,10 @@ export function glowTarget(state, tuning) {
   return !state.paused && !state.outcome && !state.lampOnPlant && state.growthHoldTimer >= tuning.lamp.growthHoldDelay;
 }
 
-export function stageForGrowth(growth) {
-  return Math.max(0, Math.min(4, Math.floor(growth / 20)));
+export function stageForGrowth(growth, thresholds = defaultTuning.stageThresholds) {
+  let stage = 0;
+  for (let i = 0; i < thresholds.length; i++) if (growth >= thresholds[i]) stage = i;
+  return stage;
 }
 
 // Monotonic stage selection also prevents noisy inputs from toggling a threshold.
