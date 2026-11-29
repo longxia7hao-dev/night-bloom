@@ -8,8 +8,8 @@
 
 - 最後更新：2026-11-29（Claude）
 - 進度：已上線 GitHub Pages 供睿哥手機測試。
-  - repo：`longxia7hao-dev/one-lamp`（公開）
-  - 網址：https://longxia7hao-dev.github.io/one-lamp/
+  - repo：`longxia7hao-dev/night-bloom`（公開）
+  - 網址：https://longxia7hao-dev.github.io/night-bloom/
   - push 到 `main` 約 1 分鐘自動更新；本機仍可雙擊 `開始玩.command` 在 127.0.0.1:4173 玩。
 - v0.2（2026-11-29）：燈改成跟手（maxSpeed 725→6000）；盆栽 plant_0～3 修掉盆口那塊貼錯的棕色方塊；長大換階段時盆栽不再變半透明。
 - v0.3（2026-11-29）：蟲爬過盆栽不扣血，要爬到葉子上才算；黏在葉子上 2.5 秒（紅圈倒數、左上三片血葉閃爍，越接近越快）才咬一口，期間拍掉就不扣血。
@@ -20,7 +20,7 @@
 ## 睿哥的指示與決策
 
 - 2026-11-29：「燈移開才會長」違反直覺；睿哥選 A 案＝保留玩法、改成曇花故事（曇花夜開怕光）。遊戲改名「曇花一現」，英文 Night Bloom；**曇花圖指定由 Codex 重畫**。
-- 網址與 repo 名仍是 one-lamp（改名會讓睿哥手機上的連結失效，沒動）。存檔 key `aaf:look-away` 也沒動，避免清掉進度。
+- 2026-11-29：睿哥指示 repo 改名 night-bloom，網址改為 https://longxia7hao-dev.github.io/night-bloom/ 。舊網址 /one-lamp/ 已失效（GitHub Pages 不會自動轉址）。同網域，所以手機存檔不受影響。本機資料夾仍叫 `~/Desktop/OneLamp`。存檔 key `aaf:look-away` 也沒動，避免清掉進度。
 
 - 2026-11-29：蟲要碰到「植物」才算，碰到盆栽不算；碰到後要先依附在葉子上一段時間、三個血閃爍後才扣血，讓玩家來得及過去殺蟲。
 
@@ -39,6 +39,8 @@
 - 手機看到舊版時先強制重新整理；GitHub Pages 對檔案有約 10 分鐘快取。
 
 ## 變更日誌（新的在上）
+
+- 2026-11-29｜Claude｜GitHub repo 改名 one-lamp → night-bloom，更新 git remote 與筆記、美術需求單中的網址。
 
 - 2026-11-29｜Claude｜v0.4 改名曇花一現 / Night Bloom：①i18n 中英文案（標題、教學、勝敗、結局、玩法說明）與分頁標題；②新增「別照」範圍圈與「被照到了，長不動」提示；③首次進入依裝置語言選中英；④新增 `ART_REQUEST_曇花.md` 給 Codex 重畫植物圖。
 

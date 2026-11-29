@@ -43,4 +43,4 @@ x 以 256 為中心。新圖的葉狀莖如果不在這些位置，**請一併�
 ## 交圖後
 
 - 若有改 `leafTargets`，在 `PROJECT_NOTES.md` 變更日誌記一筆。
-- commit → push 到 `main`，約 1 分鐘後 https://longxia7hao-dev.github.io/one-lamp/ 會更新。
+- commit → push 到 `main`，約 1 分鐘後 https://longxia7hao-dev.github.io/night-bloom/ 會更新。
