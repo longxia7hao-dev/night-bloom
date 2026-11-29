@@ -70,7 +70,8 @@ export function createPlant({ tuning, bounceScale = tuning.presentation.bounceSc
       ctx.scale(layout.plantScale * (1 + bounce + pulse), layout.plantScale * (1 + bounce + pulse) * droop);
       if (outcome && outcome !== 'win') ctx.globalAlpha *= p.loseAlpha;
       const x = -p.plantWidth / 2, y = -p.plantHeight;
-      if (progress < 1) drawArt(ctx, `plant_${previousStage}`, x, y, p.plantWidth, p.plantHeight, { alpha: 1 - progress });
+      // Keep the old stage fully opaque underneath; fading both made the pot see-through mid-transition.
+      if (progress < 1) drawArt(ctx, `plant_${previousStage}`, x, y, p.plantWidth, p.plantHeight);
       drawArt(ctx, `plant_${stage}`, x, y, p.plantWidth, p.plantHeight, { alpha: progress });
       ctx.restore();
     },

@@ -6,7 +6,7 @@ export const tuning = {
   lamp: {
     radius: 150, // SPEC §1.8: light radius
     plantRadius: 320, // SPEC §1.8: plant detection radius
-    maxSpeed: 725, // D3: producer-approved speed supersedes SPEC §1.8
+    maxSpeed: 6000, // 2026-11-29 playtest: 725 felt laggy on phone ("doesn't follow the finger"); lamp now tracks the finger. Swat steadiness still uses swat.maxLampSpeed
     touchOffsetY: 90, // SPEC §1.8: touch offset
     growthHoldDelay: 0.3, // SPEC §1.8: delay before growth
   },
